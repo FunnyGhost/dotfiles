@@ -114,7 +114,7 @@ outer.left = 10
 # '''
 
 # App shortcuts
-alt-b = 'exec-and-forget open -a /Applications/Zen.app'              # [B]rowser (Zen)
+alt-b = 'exec-and-forget open -a /Applications/myArc.app'            # [B]rowser (myArc)
 alt-a = 'exec-and-forget open -a /Applications/Claude.app'           # Cl[a]ude
 alt-d = 'exec-and-forget open -a /Applications/Cursor.app'           # [D]evelopment
 alt-c = 'exec-and-forget open -a /Applications/MyCal.app'           # [C]alendar (MyCal)
@@ -245,6 +245,10 @@ if.app-id = 'com.ahmedelgabri.mycal'  # MyCal
 run = ['move-node-to-workspace 3']
 
 # Browsing Space (4)
+[[on-window-detected]]
+if.app-id = 'dev.myarc.browser'  # myArc
+run = ['move-node-to-workspace 4']
+
 [[on-window-detected]]
 if.app-id = 'app.zen-browser.zen'  # Zen
 run = ['move-node-to-workspace 4']

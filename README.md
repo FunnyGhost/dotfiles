@@ -121,7 +121,7 @@ Tiling window manager configured under `config/aerospace`. Key bindings:
 - `alt + shift + tab` — move workspace to next monitor
 
 ### Quick app launch
-- `alt + b` Brave · `alt + c` Cursor · `alt + g` Ghostty · `alt + w` WezTerm · `alt + s` Slack · `alt + m` Mail
+- `alt + b` myArc · `alt + c` Cursor · `alt + g` Ghostty · `alt + w` WezTerm · `alt + s` Slack · `alt + m` Mail
 
 ### Service mode (`alt + shift + ;`)
 - `r` reset layout · `f` toggle floating/tiling · `backspace` close all but current · `esc` reload + exit

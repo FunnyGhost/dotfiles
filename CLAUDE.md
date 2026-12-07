@@ -35,7 +35,7 @@ git submodule update --init --recursive
 
 ```bash
 export XDG_CONFIG_HOME=~/.config
-brew trust eth-p/software felixkratz/formulae funnyghost/tap nikitabobko/tap
+brew trust bitbonsai/tap eth-p/software felixkratz/formulae funnyghost/tap nikitabobko/tap
 brew bundle install
 ```
 

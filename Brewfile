@@ -1,3 +1,4 @@
+tap "bitbonsai/tap"
 tap "eth-p/software"
 tap "felixkratz/formulae"
 tap "funnyghost/tap"
@@ -138,6 +139,8 @@ cask "font-sketchybar-app-font"
 cask "herdr-app"
 # Utility to hide menu bar items
 cask "hiddenbar"
+# Arc-style browser on Chromium with Spaces, pinned tabs, and local workspaces
+cask "myarc"
 # Calendar for professionals and teams
 cask "notion-calendar"
 # Control your tools with a few keystrokes
