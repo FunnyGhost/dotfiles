@@ -253,6 +253,9 @@ run = ['move-node-to-workspace 3']
 # size. A link from another app activates myArc, which pulls focus to this
 # workspace first; if that switch happened in the last 2 seconds (see
 # exec-on-workspace-change), the mini goes back to where you came from.
+# "Open in" closes the mini and moves its page to a normal window, so the hook
+# keeps the mini's page title until it closes, then focuses the tiled myArc
+# window showing that page, which switches to its workspace.
 [[on-window-detected]]
 if.app-id = 'dev.myarc.browser'  # myArc
 run = ['layout floating', '''exec-and-forget size=$(osascript -l JavaScript -e "ObjC.import('CoreGraphics'); var b = ObjC.deepUnwrap(ObjC.castRefToObject(\$.CGWindowListCopyWindowInfo(8, $AEROSPACE_WINDOW_ID)))[0].kCGWindowBounds; b.Width + 'x' + b.Height")
@@ -263,6 +266,13 @@ else
   read -r from to at < ~/.cache/aerospace/last-switch
   [ "$to" = "$(aerospace list-workspaces --focused)" ] && [ $(( $(date +%s) - at )) -le 2 ] &&
     aerospace move-node-to-workspace --window-id "$AEROSPACE_WINDOW_ID" --focus-follows-window "$from"
+  while mini=$(aerospace list-windows --monitor all --app-bundle-id dev.myarc.browser --format '%{window-id} %{window-title}' | grep "^$AEROSPACE_WINDOW_ID "); do
+    page=${mini#* }; page=${page% - Chromium - *}; sleep 0.5
+  done
+  sleep 0.3
+  [ -n "$page" ] && aerospace list-windows --monitor all --app-bundle-id dev.myarc.browser --format '%{window-id} %{window-layout} %{window-title}' | while read -r win layout title; do
+    [ "$layout" != floating ] && [ "${title% - Chromium - *}" = "$page" ] && aerospace focus --window-id "$win" && break
+  done
 fi
 ''']
 
