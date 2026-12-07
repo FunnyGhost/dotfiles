@@ -60,8 +60,9 @@ automatically-unhide-macos-hidden-apps = true
 #
 #
 #
-# Notify Sketchybar about workspace change and update icons
-exec-on-workspace-change = ['/bin/bash', '-c', 'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE PREV_WORKSPACE=$AEROSPACE_PREV_WORKSPACE && ~/.config/sketchybar/plugins/update_workspace_icons.sh']
+# Note the switch (from, to, when) for the myArc mini-window rule below, then
+# notify Sketchybar about workspace change and update icons
+exec-on-workspace-change = ['/bin/bash', '-c', 'mkdir -p ~/.cache/aerospace && echo "$AEROSPACE_PREV_WORKSPACE $AEROSPACE_FOCUSED_WORKSPACE $(date +%s)" > ~/.cache/aerospace/last-switch; sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE PREV_WORKSPACE=$AEROSPACE_PREV_WORKSPACE && ~/.config/sketchybar/plugins/update_workspace_icons.sh']
 
 # Possible values: (qwerty|dvorak)
 # See https://nikitabobko.github.io/AeroSpace/guide#key-mapping
@@ -245,9 +246,25 @@ if.app-id = 'com.ahmedelgabri.mycal'  # MyCal
 run = ['move-node-to-workspace 3']
 
 # Browsing Space (4)
+# myArc: its mini window (Little Arc) floats on the workspace you were on;
+# every other window is tiled here. AeroSpace can't tell them apart (same app,
+# same title pattern), but a mini always opens at 760x600. So each new window
+# starts floating, which keeps its own size, and is tiled unless it has that
+# size. A link from another app activates myArc, which pulls focus to this
+# workspace first; if that switch happened in the last 2 seconds (see
+# exec-on-workspace-change), the mini goes back to where you came from.
 [[on-window-detected]]
 if.app-id = 'dev.myarc.browser'  # myArc
-run = ['move-node-to-workspace 4']
+run = ['layout floating', '''exec-and-forget size=$(osascript -l JavaScript -e "ObjC.import('CoreGraphics'); var b = ObjC.deepUnwrap(ObjC.castRefToObject(\$.CGWindowListCopyWindowInfo(8, $AEROSPACE_WINDOW_ID)))[0].kCGWindowBounds; b.Width + 'x' + b.Height")
+if [ "$size" != 760x600 ]; then
+  aerospace layout --window-id "$AEROSPACE_WINDOW_ID" tiling
+  aerospace move-node-to-workspace --window-id "$AEROSPACE_WINDOW_ID" 4
+else
+  read -r from to at < ~/.cache/aerospace/last-switch
+  [ "$to" = "$(aerospace list-workspaces --focused)" ] && [ $(( $(date +%s) - at )) -le 2 ] &&
+    aerospace move-node-to-workspace --window-id "$AEROSPACE_WINDOW_ID" --focus-follows-window "$from"
+fi
+''']
 
 [[on-window-detected]]
 if.app-id = 'app.zen-browser.zen'  # Zen
