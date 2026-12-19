@@ -102,7 +102,9 @@ done <<<"$rows"
 args+=(--add item agentpop.row.pad popup.agents --set agentpop.row.pad "${popup_pad[@]}")
 
 # shellcheck disable=SC2046 # show() emits several key=value words on purpose
+# agents.pill too: the no-agents branch above hides it with the rest
 sketchybar "${args[@]}" --set agents drawing=on icon.color="$color" --set agents.end drawing=on \
+  --set agents.pill drawing=on \
   --set agents.blocked $(show blocked "$blocked") \
   --set agents.error $(show error "$errors") \
   --set agents.done $(show done "$finished") \
