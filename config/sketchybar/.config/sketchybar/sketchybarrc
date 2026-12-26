@@ -21,7 +21,10 @@ for _ in $(seq 40); do aerospace list-workspaces --focused >/dev/null 2>&1 && br
 
 sketchybar --remove '/.*/' 2>/dev/null
 
-sketchybar --bar position=top height=40 color=$CLEAR
+# topmost: above the macOS menu bar. With it auto-hidden, the newer macOS
+# slides it in over the bar as the pointer reaches the top edge, so clicks
+# landed on the menu bar instead of the items.
+sketchybar --bar position=top height=40 color=$CLEAR topmost=on
 
 default=(
   padding_left=0

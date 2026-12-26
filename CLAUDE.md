@@ -371,11 +371,13 @@ writes there.
 
 ### Sketchybar: Eldritch pills on a transparent bar
 
-Items sit in floating pills (brackets); most open a popup on click. The
-palette, font and shared pill/popup styles live in `theme.sh`, sourced by
-`sketchybarrc` and the plugins — restyle there, not per item. Nerd Font
-glyphs in scripts are written as escaped bytes (`printf '\357\211\200'`),
-since tools drop them as literal characters.
+Items sit in floating pills (brackets); most open a popup on click. The bar is
+`topmost`, above the macOS menu bar: with that auto-hidden, macOS 27 slides it
+in over the bar as the pointer reaches the top edge, and it took the clicks.
+The palette, font and shared pill/popup styles live in `theme.sh`, sourced by
+`sketchybarrc` and the plugins — restyle there, not per item. Nerd Font glyphs
+in scripts are written as escaped bytes (`printf '\357\211\200'`), since tools
+drop them as literal characters.
 
 - **workspaces**: one pill, thin dividers between them. Each shows on the
   display AeroSpace put it on; the ones `.aerospace.toml` pins to
