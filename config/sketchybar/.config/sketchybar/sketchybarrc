@@ -23,7 +23,9 @@ sketchybar --remove '/.*/' 2>/dev/null
 
 # topmost: above the macOS menu bar. With it auto-hidden, the newer macOS
 # slides it in over the bar as the pointer reaches the top edge, so clicks
-# landed on the menu bar instead of the items.
+# landed on the menu bar instead of the items. plugins/peek.sh drops topmost
+# while the pointer is pushed against the top edge, so the menu bar's own
+# menus still work.
 sketchybar --bar position=top height=40 color=$CLEAR topmost=on
 
 default=(
@@ -236,7 +238,7 @@ sketchybar --set codexpop.5h icon=5h --set codexpop.wk icon=week \
 
 ##### Recovery #####
 # Reload on display changes; restart if the bar vanished after sleep; every
-# minute, restart a background loop (cat, Rex watcher) that died
+# minute, restart a background loop (cat, Rex watcher, top-edge peek) that died
 
 sketchybar --add item recover left --set recover drawing=off update_freq=60 \
   script="$PLUGIN_DIR/recover.sh" --subscribe recover display_change system_woke
@@ -244,7 +246,7 @@ sketchybar --add item recover left --set recover drawing=off update_freq=60 \
 ##### Background loops #####
 # Stop the old ones so a reload runs the current code; recover.sh starts them
 
-for loop in rex_watch cat; do pkill -f "$PLUGIN_DIR/$loop.sh"; done
+for loop in rex_watch cat peek; do pkill -f "$PLUGIN_DIR/$loop.sh"; done
 "$PLUGIN_DIR/recover.sh" loops
 
 # the displays this build is for; recover.sh rebuilds only when they change

@@ -25,7 +25,7 @@ if [ "$1" = save ]; then
 fi
 
 if [ "$1" = loops ] || [ "$SENDER" = routine ] || [ "$SENDER" = forced ]; then
-  for loop in rex_watch cat; do
+  for loop in rex_watch cat peek; do
     pgrep -qf "$CONFIG_DIR/plugins/$loop.sh" && continue
     [ "$1" = loops ] || log "$loop loop wasn't running → started"
     CONFIG_DIR="$CONFIG_DIR" "$CONFIG_DIR/plugins/$loop.sh" >/dev/null 2>&1 &

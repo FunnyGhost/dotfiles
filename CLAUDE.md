@@ -374,10 +374,16 @@ writes there.
 Items sit in floating pills (brackets); most open a popup on click. The bar is
 `topmost`, above the macOS menu bar: with that auto-hidden, macOS 27 slides it
 in over the bar as the pointer reaches the top edge, and it took the clicks.
-The palette, font and shared pill/popup styles live in `theme.sh`, sourced by
-`sketchybarrc` and the plugins — restyle there, not per item. Nerd Font glyphs
-in scripts are written as escaped bytes (`printf '\357\211\200'`), since tools
-drop them as literal characters.
+Its full-width window would then cover the menu bar’s own menus, so the
+top-edge peek (`helper/peek.swift`, run by `plugins/peek.sh`) follows the real
+menu bar: macOS lists it as a window named "Menubar", parked at y = -height
+while hidden. When it starts sliding in (pointer at the top edge), the bar
+slides up and out (`y_offset`); once it’s fully gone, the bar slides back.
+Guessing from the pointer, or toggling topmost, flickered and left both or
+neither visible. The palette, font and shared pill/popup styles live in
+`theme.sh`, sourced by `sketchybarrc` and the plugins — restyle there, not per
+item. Nerd Font glyphs in scripts are written as escaped bytes
+(`printf '\357\211\200'`), since tools drop them as literal characters.
 
 - **workspaces**: one pill, thin dividers between them. Each shows on the
   display AeroSpace put it on; the ones `.aerospace.toml` pins to
@@ -448,10 +454,10 @@ drop them as literal characters.
   compares against the ones the last build recorded), and after wake restarts
   sketchybar via launchd if its windows went missing. Logs to
   `~/.cache/sketchybar/recover.log`. Every minute it also restarts a
-  background loop (cat, Rex watcher) that stopped; one once died without a
-  trace.
+  background loop (cat, Rex watcher, top-edge peek) that stopped; one once
+  died without a trace.
 
-The background loops and the compiled helper live outside the repo
+The background loops and the compiled helpers live outside the repo
 (`~/.cache/sketchybar/`), so nothing the bar writes lands here.
 
 ### AI utilities: one folder, both tools
